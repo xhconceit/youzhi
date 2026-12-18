@@ -1,0 +1,291 @@
+# ==================================================
+# YouZhi · 有枝
+# Git Ignore Configuration
+# ==================================================
+
+
+# --------------------------------------------------
+# Operating Systems
+# --------------------------------------------------
+
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+
+# --------------------------------------------------
+# Editors & IDE
+# --------------------------------------------------
+
+.idea/
+.vs/
+*.suo
+*.user
+*.swp
+*.swo
+*~
+
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+
+# --------------------------------------------------
+# Environment
+# --------------------------------------------------
+
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.template
+
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+
+/secrets/
+
+
+# --------------------------------------------------
+# Node.js & JavaScript
+# --------------------------------------------------
+
+node_modules/
+.pnpm-store/
+.npm/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/install-state.gz
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+
+
+# --------------------------------------------------
+# Frontend Frameworks
+# --------------------------------------------------
+
+.next/
+.nuxt/
+.output/
+.svelte-kit/
+.vite/
+.turbo/
+.parcel-cache/
+.astro/
+.vercel/
+.netlify/
+storybook-static/
+
+
+# --------------------------------------------------
+# Python
+# --------------------------------------------------
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+.venv/
+venv/
+ENV/
+.python_history
+
+*.egg
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+.tox/
+.nox/
+.ipynb_checkpoints/
+
+
+# --------------------------------------------------
+# Build & Distribution
+# --------------------------------------------------
+
+dist/
+build/
+out/
+target/
+release/
+artifacts/
+
+*.o
+*.obj.tmp
+*.pyc
+*.pyo
+
+
+# --------------------------------------------------
+# Cache & Temporary Files
+# --------------------------------------------------
+
+.cache/
+.temp/
+.tmp/
+tmp/
+temp/
+
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+*.orig
+*.rej
+
+
+# --------------------------------------------------
+# Logs & Runtime
+# --------------------------------------------------
+
+logs/
+*.log
+*.log.*
+
+*.pid
+*.pid.lock
+*.seed
+
+/runtime/
+/sessions/
+
+
+# --------------------------------------------------
+# Testing & Coverage
+# --------------------------------------------------
+
+coverage/
+.coverage
+.coverage.*
+htmlcov/
+.nyc_output/
+
+playwright-report/
+test-results/
+blob-report/
+
+cypress/videos/
+cypress/screenshots/
+
+
+# --------------------------------------------------
+# Blender
+# --------------------------------------------------
+
+*.blend[0-9]*
+*.blend@
+*.blend~
+*.blend.tmp
+*.bphys
+*.bphys.gz
+
+blendcache_*/
+__MACOSX/
+
+
+# --------------------------------------------------
+# 3D Production Cache
+# --------------------------------------------------
+
+/production/**/cache/
+/production/**/simulation-cache/
+/production/**/autosave/
+/production/**/previews/
+/production/**/renders/
+/production/**/exports/
+
+
+# --------------------------------------------------
+# AI & Machine Learning
+# --------------------------------------------------
+
+/models/downloads/
+/models/checkpoints/
+/models/weights/
+
+/training/checkpoints/
+/training/datasets/
+/training/runs/
+/training/outputs/
+
+.huggingface/
+.torch/
+.wandb/
+wandb/
+mlruns/
+lightning_logs/
+
+
+# --------------------------------------------------
+# Local Data & Databases
+# --------------------------------------------------
+
+/data/local/
+/data/runtime/
+/data/cache/
+/data/backups/
+
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+
+
+# --------------------------------------------------
+# Reference Materials
+# --------------------------------------------------
+
+/references/*
+!/references/.gitkeep
+!/references/README.md
+
+
+# --------------------------------------------------
+# Generated Outputs
+# --------------------------------------------------
+
+/outputs/
+/exports/
+/renders/
+/recordings/
+/screenshots/
+/generated/
+/backups/
+
+
+# --------------------------------------------------
+# Local Development
+# --------------------------------------------------
+
+/.local/
+/sandbox/
+/scratch/
+/experiments/local/

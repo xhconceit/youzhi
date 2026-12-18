@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "characterId": "character-001",
+  "revision": 1,
+  "coordinates": { "unit": "m", "handedness": "right", "up": "+Y", "forward": "-Z" },
+  "height": {
+    "targetMm": 1700,
+    "maxDeviationMm": 2,
+    "protocol": "barefoot-standing",
+    "source": "NFR-010"
+  },
+  "measurements": {
+    "shoulderWidth": { "status": "pending" },
+    "waistHeight": { "status": "pending" },
+    "hipHeight": { "status": "pending" },
+    "kneeHeight": { "status": "pending" },
+    "armLength": { "status": "pending" },
+    "legLength": { "status": "pending" },
+    "headDepth": { "status": "pending" }
+  },
+  "views": {
+    "bodyYawDeg": [0, 45, 90, 135, 180, 225, 270, 315],
+    "faceYawDeg": [0, 15, 30, 45, 60, 75, 90, 135, 180, 225, 270, 285, 300, 315, 330, 345]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "youzhi",
+  "private": true,
+  "packageManager": "pnpm@10.26.2",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "26.15.0",
+      "onFail": "download"
+    }
+  },
+  "scripts": {
+    "bootstrap": "pnpm install --frozen-lockfile && uv sync --locked --directory tools/asset-pipeline",
+    "build": "pnpm --filter @youzhi/checks run build",
+    "calibration": "pnpm run build && node tools/checks/validate.mjs",
+    "check:repo": "node tools/checks/repository.mjs",
+    "format:check": "prettier --config tools/config/prettier.json --check \"tools/config/*.{mjs,json}\" \"tools/checks/*.mjs\" \"tools/checks/src/**/*.ts\" \"tools/checks/*.json\" \"production/characters/*/calibration/*.json\" package.json pnpm-workspace.yaml && uv run --locked --directory tools/asset-pipeline ruff format --check . ../../tests/integration",
+    "lint": "eslint --max-warnings 0 --config tools/config/eslint.config.mjs tools/checks/src \"tools/checks/*.mjs\" \"tools/config/*.mjs\" && uv run --locked --directory tools/asset-pipeline ruff check . ../../tests/integration",
+    "typecheck": "tsc --project tools/checks/tsconfig.test.json && uv run --locked --directory tools/asset-pipeline pyright",
+    "test:ts": "vitest run --config tools/config/vitest.config.mjs --coverage",
+    "test:py": "uv run --locked --directory tools/asset-pipeline pytest -q --cov=probe --cov-branch --cov-report=term-missing --cov-report=json:../../coverage/python.json && node tools/checks/coverage.mjs",
+    "test": "pnpm run test:ts && pnpm run test:py",
+    "check": "pnpm run check:repo && pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run calibration && node --test tools/checks/cli.test.mjs && pnpm test",
+    "check:blender": "uv run --locked --directory tools/asset-pipeline python probe.py",
+    "check:full": "pnpm run check && pnpm run check:blender"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  }
+}

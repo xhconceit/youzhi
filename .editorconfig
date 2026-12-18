@@ -1,0 +1,123 @@
+# ==================================================
+# YouZhi · 有枝
+# Editor Configuration
+# ==================================================
+
+root = true
+
+
+# --------------------------------------------------
+# Global Defaults
+# --------------------------------------------------
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+tab_width = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+
+# --------------------------------------------------
+# JavaScript & TypeScript
+# --------------------------------------------------
+
+[*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}]
+indent_size = 2
+
+
+# --------------------------------------------------
+# Web & Styles
+# --------------------------------------------------
+
+[*.{html,css,scss,sass,less,vue,svelte}]
+indent_size = 2
+
+
+# --------------------------------------------------
+# Python
+# --------------------------------------------------
+
+[*.{py,pyi,pyw}]
+indent_size = 4
+tab_width = 4
+
+
+# --------------------------------------------------
+# C / C++ / C# / Rust
+# --------------------------------------------------
+
+[*.{c,cpp,cc,cxx,h,hpp,cs,rs}]
+indent_size = 4
+tab_width = 4
+
+
+# --------------------------------------------------
+# Graphics & Shaders
+# --------------------------------------------------
+
+[*.{glsl,vert,frag,wgsl,hlsl,shader,compute}]
+indent_size = 4
+tab_width = 4
+
+
+# --------------------------------------------------
+# Configuration
+# --------------------------------------------------
+
+[*.{json,jsonc,json5,yml,yaml,toml,xml,ini}]
+indent_size = 2
+
+[*.{yml,yaml}]
+indent_style = space
+
+
+# --------------------------------------------------
+# Documentation
+# --------------------------------------------------
+
+[*.{md,mdx,markdown}]
+indent_size = 2
+trim_trailing_whitespace = false
+
+[*.{txt,rst}]
+indent_size = 2
+
+
+# --------------------------------------------------
+# Shell Scripts
+# --------------------------------------------------
+
+[*.{sh,bash,zsh}]
+indent_size = 2
+
+[*.ps1]
+indent_size = 4
+tab_width = 4
+
+[*.{bat,cmd}]
+end_of_line = crlf
+indent_size = 4
+tab_width = 4
+
+
+# --------------------------------------------------
+# Makefile
+# --------------------------------------------------
+
+[{Makefile,makefile,GNUmakefile,*.mk}]
+indent_style = tab
+indent_size = tab
+tab_width = 4
+
+
+# --------------------------------------------------
+# Git Configuration
+# --------------------------------------------------
+
+[{.gitignore,.gitattributes,.editorconfig}]
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
