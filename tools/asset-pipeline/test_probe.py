@@ -25,6 +25,12 @@ def test_handoff_and_cleanup(monkeypatch: pytest.MonkeyPatch) -> None:
     calls: list[tuple[str, Path]] = []
 
     def record(command: list[str], *, cwd: str, check: bool, timeout: int) -> None:
+        if command[0] == "node":
+            assert command[1] == str(probe.IMPORT_CHECK)
+            assert Path(command[2]) == Path(cwd) / "calibration.glb"
+            assert check and timeout > 0
+            calls.append(("runtime", Path(cwd)))
+            return
         step, folder = command[-2:]
         assert "--disable-autoexec" in command and "--factory-startup" in command
         assert cwd == folder and check and timeout > 0
@@ -33,7 +39,7 @@ def test_handoff_and_cleanup(monkeypatch: pytest.MonkeyPatch) -> None:
 
     with patch("probe.subprocess.run", side_effect=record):
         probe.run_probe()
-    assert [step for step, _ in calls] == ["create", "export", "import"]
+    assert [step for step, _ in calls] == ["create", "export", "runtime", "import"]
     assert len({folder for _, folder in calls}) == 1
     assert not calls[0][1].exists()
 

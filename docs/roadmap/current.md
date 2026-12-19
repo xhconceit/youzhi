@@ -9,7 +9,7 @@
 | 状态 | 内容 |
 | --- | --- |
 | 已确认 | [角色设定](../requirements/digital-human.md#p01-s02)、先验收形体的流程和[制作标准](../standards/digital-human.md) |
-| 已完成 | V2 文档整理、[工程初始化与本地检查](../decisions/ADR-0001-engineering-baseline.md)、校准基准 r1 与临时几何体验证 |
+| 已完成 | V2 文档整理、[工程初始化与本地检查](../decisions/ADR-0001-engineering-baseline.md)、校准基准 r1、临时几何体验证和[偏轴相机导出与加载校验](../decisions/ADR-0001-engineering-baseline.md#camera-export) |
 | 进行中 | Phase 01。首个里程碑为 POC-001，当前仓库尚未附正式验收记录 |
 | 待完成或核实 | 七项待校准尺寸、正式远端 LFS 取回、可编辑主资产、白模对照、拓扑与驱动验证、外观与运行变体验证 |
 | 当前问题 | 已知身高不能唯一确定肩宽、腰位、骨盆和四肢尺寸。未证实的数据需保留来源、误差和待校准状态 |

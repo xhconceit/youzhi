@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DRIVER = ROOT / "tests" / "integration" / "blender_roundtrip.py"
+IMPORT_CHECK = ROOT / "tests" / "integration" / "character_import.mjs"
 
 
 def find_blender() -> Path:
@@ -46,6 +47,14 @@ def run_probe() -> None:
             )
             if not (Path(work) / (step + ".ok")).is_file():
                 raise RuntimeError(f"YZ-BLD-002 · Blender did not confirm {step}")
+            if step == "export":
+                # Exercise the actual runtime loader before Blender reimports the same GLB.
+                subprocess.run(
+                    ["node", str(IMPORT_CHECK), str(Path(work) / "calibration.glb")],
+                    cwd=work,
+                    check=True,
+                    timeout=30,
+                )
 
 
 if __name__ == "__main__":

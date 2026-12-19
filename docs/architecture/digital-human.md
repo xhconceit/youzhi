@@ -58,7 +58,21 @@ characterId
 | 水平平面 | XZ |
 | 模型比例 | 1:1 |
 
-源资产制作工具采用不同坐标或单位约定时，通过明确的导出转换规则处理。禁止在多个运行模块中重复补偿尺寸与方向。
+<a id="character-coordinates"></a>
+
+#### 角色从 Blender 到有枝的方向转换
+
+按 [FR-AST-016](../requirements/asset-management.md#p16-s07) 统一角色进入运行环境时的方向。以下三阶段均使用右手系和米，方向以尚未在场景中摆放的中性角色为准。
+
+| 阶段 | 向上 | 朝前 | 角色自身左侧 | 角色自身右侧 | 相对上一阶段的点坐标 |
+| --- | --- | --- | --- | --- | --- |
+| Blender 制作源 | +Z | −Y | +X | −X | 原始坐标 |
+| [标准 GLB](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#coordinate-system-and-units) | +Y | +Z | +X | −X | Blender 勾选 +Y 向上导出，得到 `(x, z, −y)` |
+| 有枝加载后 | +Y | −Z | −X | +X | 绕 Y 轴旋转 180°，得到 `(−x, y, −z)` |
+
+用 `@youzhi/rendering` 的 [`loadCharacterGlb(bytes)`](../../packages/rendering/src/index.ts) 加载按上述方向制作的 GLB 2.0。加载器将默认场景整体放在一个固定旋转节点下。网格、骨骼、动画目标和内嵌相机共同继承这次旋转。用外层 `root` 摆放角色，播放动画时将它传给 `AnimationMixer`。禁止用负缩放镜像、重复旋转或将运行结果再次作为标准源文件导入。其他来源的资产需先确认原始方向。
+
+左右标签以角色自身为准。正面观察时，角色左眼在画面右侧。水平观察角从正面 0° 向角色右侧增加，90° 时观察点在角色的 +X 一侧。旧参考图的鼻尖朝向只描述画面，不能直接作为骨骼或表情的左右标签。
 
 <a id="camera-projection"></a>
 
@@ -77,6 +91,19 @@ characterId
 - **有深度**　明确区分相机轴向深度 `d = -Z_view`（米）、射线距离和深度缓冲值。已知 `d` 时求射线与该深度平面的交点。读取缓冲时先还原对应的设备深度，再按该帧矩阵[反投影](https://threejs.org/docs/pages/Vector3.html)。
 - **无深度**　按可选图层和遮挡规则取当前帧最近的有效表面，返回对象、面片、重心坐标与世界点。未命中只返回射线和未命中状态，禁止用上一帧位置补点。投影在画幅内不代表可见。
 - **无效输入**　区分画外、裁切、遮挡、无效深度、不可逆矩阵及过期帧。缩放、分屏或改变分辨率后重新获取视口和相机记录。拒绝在留边、零尺寸视口或失效记录上落点，按[投影校验](../standards/digital-human.md#projection-checks)复测。
+
+#### 随 GLB 保存偏轴构图
+
+[glTF 2.0 相机](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#cameras)的标准投影没有双轴镜头偏移字段。角色导出时用[相机导出钩子](../../tools/asset-pipeline/blender/character_glb.py)写入 `cameras[].extras.youzhiProjection`，跟随相机数据实例化，避免用名称匹配。仅传递构图所需的三个字段，场景自定义属性默认关闭。
+
+| 字段 | 约定 |
+| --- | --- |
+| `version` | 整数 1，当前帧的完整画幅 |
+| `offsetX`、`offsetY` | 有限数，分别为取景窗口相对整幅宽、高的位移比例，向右、向下为正 |
+
+令 `W = resolution_x × pixel_aspect_x`、`H = resolution_y × pixel_aspect_y`。传感器适配长度 `F` 在水平、垂直、自动模式下分别为 `W`、`H`、`max(W,H)`。写入 `offsetX = shift_x × F / W` 和 `offsetY = −shift_y × F / H`。正交半宽、半高分别按 `ortho_scale × (W,H) / (2F)` 写回标准字段。
+
+加载器对每个相机实例调用 [Three.js 的 setViewOffset](https://threejs.org/docs/pages/PerspectiveCamera.html#setViewOffset)，保持原宽高比并同步更新反投影矩阵。复拍沿用导出画幅。分屏时应为每个视口设置显示区域，直接清除或重设相机的取景窗口会覆盖镜头偏移。旧 GLB 缺少该字段时沿用标准投影，已丢失的偏移需[从源工程重新导出](../decisions/ADR-0001-engineering-baseline.md#camera-export)。当前范围为静态镜头参数，未传输镜头偏移动画或局部渲染裁切。
 
 ### 角色制作管线
 
