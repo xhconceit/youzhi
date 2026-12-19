@@ -263,9 +263,12 @@ lightning_logs/
 # Reference Materials
 # --------------------------------------------------
 
-/references/*
-!/references/.gitkeep
-!/references/README.md
+/references/
+/experiments/
+**/fitting/
+marks.json
+fit.npz
+evaluated.npz
 
 
 # --------------------------------------------------
@@ -288,4 +291,3 @@ lightning_logs/
 /.local/
 /sandbox/
 /scratch/
-/experiments/local/

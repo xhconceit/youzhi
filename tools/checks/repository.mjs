@@ -43,7 +43,25 @@ assert.deepEqual(
   ],
   'Unexpected Git LFS rules',
 );
+const privatePaths = [
+  'references/README.md',
+  'experiments/sample/result.json',
+  '.local/sample.blend',
+  'test/fitting/points.json',
+  'test/marks.json',
+  'test/fit.npz',
+  'test/evaluated.npz',
+];
+const privateEntry =
+  /^(?:references|experiments|\.local)\/|(?:^|\/)(?:fitting\/|(?:marks\.json|fit\.npz|evaluated\.npz)$)/i;
+assert.ok(
+  !git('ls-files', '--cached', '-z')
+    .split('\0')
+    .some((path) => privateEntry.test(path)),
+  'Private reference or fitting files in Git index. Unstage them and keep them local.',
+);
 const ignored = [
+  ...privatePaths,
   'runtime/session.json',
   'tools/asset-pipeline/.venv/pyvenv.cfg',
   'tools/checks/dist/validate.js',
